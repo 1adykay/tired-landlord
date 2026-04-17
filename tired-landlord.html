@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tired Landlord? Let's Talk | McKayla Jodon – Real of Ohio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #1A2E1A;
+    --green: #5A8A4A;
+    --light-green: #A8D48A;
+    --pale: #F2F7EF;
+    --sand: #D8EDD0;
+    --pink: #FF1493;
+    --white: #FFFFFF;
+    --gray: #6B7B6B;
+    --warn: #C4622D;
+    --rust: #8B2500;
+    --cream: #FDF8F3;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--dark); overflow-x: hidden; }
+
+  /* HEADER */
+  .header { background: var(--dark); padding: 0 40px; height: 64px; display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid var(--pink); position: sticky; top: 0; z-index: 100; }
+  .header-brand { font-family: 'Playfair Display', serif; font-size: 18px; font-style: italic; color: var(--light-green); }
+  .header-brand span { display: block; font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 10px; color: rgba(255,255,255,0.3); letter-spacing: 0.12em; font-weight: 300; margin-top: 1px; }
+  .header-cta { background: var(--pink); color: var(--white); border: none; padding: 10px 22px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; text-decoration: none; transition: opacity 0.2s; }
+  .header-cta:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero { background: var(--rust); min-height: 92vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 60%, rgba(255,20,147,0.12) 0%, transparent 65%); pointer-events: none; }
+  .hero::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--pink); }
+
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 80px 56px 80px 80px; position: relative; z-index: 2; }
+  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+  .eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: rgba(255,255,255,0.3); }
+
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(44px, 5vw, 76px); font-weight: 700; color: var(--white); line-height: 1.05; margin-bottom: 24px; }
+  .hero h1 em { font-style: italic; color: #FFB3D1; }
+  .hero-sub { font-size: 17px; line-height: 1.8; color: rgba(255,255,255,0.65); max-width: 440px; margin-bottom: 40px; font-weight: 300; }
+  .hero-sub strong { color: var(--white); font-weight: 500; }
+
+  .pain-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 44px; }
+  .pain-item { display: flex; align-items: center; gap: 14px; font-size: 15px; color: rgba(255,255,255,0.75); font-weight: 300; }
+  .pain-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pink); flex-shrink: 0; }
+
+  .hero-btn { display: inline-flex; align-items: center; gap: 12px; background: var(--pink); color: var(--white); text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 18px 36px; border: none; cursor: pointer; transition: opacity 0.2s, transform 0.2s; width: fit-content; }
+  .hero-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+  .hero-btn svg { transition: transform 0.2s; }
+  .hero-btn:hover svg { transform: translateX(4px); }
+
+  .hero-right { display: flex; align-items: center; justify-content: center; padding: 80px 80px 80px 40px; position: relative; z-index: 2; }
+
+  .hero-card { background: var(--white); padding: 48px 44px; width: 100%; max-width: 440px; position: relative; box-shadow: 0 32px 80px rgba(0,0,0,0.3); }
+  .hero-card::before { content: ''; position: absolute; top: -8px; left: -8px; right: 8px; bottom: 8px; border: 1px solid rgba(255,20,147,0.25); pointer-events: none; }
+  .card-label { font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pink); margin-bottom: 18px; }
+  .hero-card h2 { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--dark); margin-bottom: 8px; line-height: 1.2; }
+  .hero-card p { font-size: 14px; color: var(--gray); margin-bottom: 28px; line-height: 1.6; font-weight: 300; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dark); margin-bottom: 7px; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 13px 15px; border: 1px solid #DDD; background: var(--cream); font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--dark); outline: none; transition: border-color 0.2s; resize: none; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--pink); }
+  .form-group select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231A2E1A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 15px center; -webkit-appearance: none; cursor: pointer; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .submit-btn { width: 100%; padding: 17px; background: var(--rust); color: var(--white); border: none; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; margin-top: 6px; transition: background 0.2s; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .submit-btn:hover { background: var(--pink); }
+  .form-fine { font-size: 11px; color: #9B8E7F; text-align: center; margin-top: 12px; line-height: 1.5; }
+
+  /* TRUST BAR */
+  .trust-bar { background: var(--dark); padding: 24px 80px; display: flex; align-items: center; justify-content: center; gap: 56px; flex-wrap: wrap; }
+  .trust-item { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.6); }
+  .trust-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pink); flex-shrink: 0; }
+
+  /* PAIN SECTION */
+  .pain-section { padding: 100px 80px; background: var(--cream); }
+  .section-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--pink); margin-bottom: 14px; }
+  .section-h2 { font-family: 'Playfair Display', serif; font-size: clamp(30px, 4vw, 50px); font-weight: 700; color: var(--dark); line-height: 1.1; margin-bottom: 16px; }
+  .section-h2 em { font-style: italic; color: var(--rust); }
+  .section-p { font-size: 16px; color: var(--gray); font-weight: 300; line-height: 1.8; max-width: 620px; margin-bottom: 56px; }
+
+  .pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; background: #E0D8D0; max-width: 1100px; margin: 0 auto; }
+  .pain-card { background: var(--white); padding: 36px 32px; transition: background 0.2s; }
+  .pain-card:hover { background: var(--cream); }
+  .pain-num { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 700; color: #EDE5DC; line-height: 1; margin-bottom: 16px; }
+  .pain-card h3 { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; color: var(--dark); margin-bottom: 10px; line-height: 1.2; }
+  .pain-card p { font-size: 14px; color: var(--gray); line-height: 1.7; font-weight: 300; }
+  .pain-accent { width: 28px; height: 3px; background: var(--pink); margin-bottom: 18px; }
+
+  /* WHO THIS IS FOR */
+  .who-section { background: var(--dark); padding: 100px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .who-left h2 { font-family: 'Playfair Display', serif; font-size: clamp(30px, 3.5vw, 50px); font-weight: 700; color: var(--white); line-height: 1.1; margin-bottom: 20px; }
+  .who-left h2 em { font-style: italic; color: #FFB3D1; }
+  .who-left p { font-size: 15px; color: rgba(255,255,255,0.55); font-weight: 300; line-height: 1.8; margin-bottom: 16px; }
+  .who-left p strong { color: var(--white); font-weight: 500; }
+
+  .who-types { margin-top: 32px; display: flex; flex-direction: column; gap: 3px; }
+  .who-type { background: rgba(255,255,255,0.05); padding: 18px 22px; border-left: 3px solid transparent; transition: all 0.2s; }
+  .who-type:hover { border-left-color: var(--pink); background: rgba(255,255,255,0.08); }
+  .who-type-title { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+  .who-type-desc { font-size: 13px; color: rgba(255,255,255,0.45); font-weight: 300; line-height: 1.5; }
+
+  .who-right { display: flex; flex-direction: column; gap: 20px; }
+  .who-stat { background: rgba(255,255,255,0.04); padding: 28px 32px; border-top: 3px solid transparent; transition: border-color 0.2s; }
+  .who-stat:hover { border-top-color: var(--pink); }
+  .who-stat-num { font-family: 'Playfair Display', serif; font-size: 44px; font-weight: 700; color: #FFB3D1; line-height: 1; margin-bottom: 6px; }
+  .who-stat-label { font-size: 13px; color: rgba(255,255,255,0.5); font-weight: 300; line-height: 1.5; }
+
+  /* OPTIONS SECTION */
+  .options-section { padding: 100px 80px; background: var(--pale); }
+  .options-section .section-h2 { text-align: center; margin-left: auto; margin-right: auto; }
+  .options-section .section-tag { text-align: center; }
+  .options-section .section-p { text-align: center; margin-left: auto; margin-right: auto; }
+  .options-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1000px; margin: 0 auto; }
+  .option-card { background: var(--white); padding: 36px 30px; position: relative; overflow: hidden; }
+  .option-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+  .option-card.a::before { background: var(--green); }
+  .option-card.b::before { background: var(--pink); }
+  .option-card.c::before { background: var(--rust); }
+  .option-icon { font-size: 32px; margin-bottom: 16px; }
+  .option-letter { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 8px; }
+  .option-letter.a { color: var(--green); }
+  .option-letter.b { color: var(--pink); }
+  .option-letter.c { color: var(--rust); }
+  .option-card h3 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--dark); margin-bottom: 10px; line-height: 1.2; }
+  .option-card p { font-size: 14px; color: var(--gray); line-height: 1.7; font-weight: 300; margin-bottom: 16px; }
+  .option-tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 12px; }
+  .option-tag.best { background: var(--sand); color: var(--green); }
+  .option-tag.fast { background: #FFE4F0; color: var(--pink); }
+  .option-tag.easy { background: #FFE8D8; color: var(--rust); }
+
+  /* PROCESS */
+  .process-section { padding: 100px 80px; background: var(--cream); max-width: 900px; margin: 0 auto; }
+  .process-steps { display: flex; flex-direction: column; gap: 0; margin-top: 48px; }
+  .p-step { display: flex; gap: 28px; position: relative; }
+  .p-step:not(:last-child)::before { content: ''; position: absolute; left: 19px; top: 48px; bottom: 0; width: 2px; background: #DDD5C8; }
+  .p-num { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: var(--white); flex-shrink: 0; z-index: 1; }
+  .p-num.rust { background: var(--rust); }
+  .p-num.pink { background: var(--pink); }
+  .p-num.green { background: var(--green); }
+  .p-num.dark { background: var(--dark); }
+  .p-body { padding: 6px 0 44px; flex: 1; }
+  .p-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 6px; }
+  .p-tag.rust { color: var(--rust); }
+  .p-tag.pink { color: var(--pink); }
+  .p-tag.green { color: var(--green); }
+  .p-tag.dark { color: var(--dark); }
+  .p-body h3 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+  .p-body p { font-size: 14px; color: var(--gray); line-height: 1.7; font-weight: 300; }
+
+  /* TESTIMONIAL STYLE QUOTE */
+  .quote-band { background: var(--rust); padding: 80px; text-align: center; }
+  .quote-band blockquote { font-family: 'Playfair Display', serif; font-size: clamp(22px, 3vw, 36px); font-style: italic; font-weight: 400; color: var(--white); line-height: 1.5; max-width: 760px; margin: 0 auto 24px; }
+  .quote-attr { font-size: 13px; color: rgba(255,255,255,0.5); font-weight: 300; letter-spacing: 0.1em; }
+
+  /* BOTTOM FORM */
+  .bottom-form-section { padding: 100px 80px; background: var(--pale); }
+  .bottom-form-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; max-width: 1000px; margin: 0 auto; }
+  .bottom-form-left h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3.5vw, 46px); font-weight: 700; color: var(--dark); line-height: 1.1; margin-bottom: 16px; }
+  .bottom-form-left h2 em { font-style: italic; color: var(--rust); }
+  .bottom-form-left p { font-size: 15px; color: var(--gray); font-weight: 300; line-height: 1.8; margin-bottom: 28px; }
+  .promise-list { display: flex; flex-direction: column; gap: 14px; }
+  .promise-item { display: flex; align-items: flex-start; gap: 14px; }
+  .promise-check { width: 22px; height: 22px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .promise-check svg { width: 11px; height: 11px; }
+  .promise-text { font-size: 14px; color: var(--dark); font-weight: 400; line-height: 1.5; }
+  .promise-text span { display: block; font-size: 12px; color: var(--gray); font-weight: 300; margin-top: 2px; }
+
+  .bottom-form-right { background: var(--white); padding: 44px 40px; box-shadow: 0 8px 40px rgba(0,0,0,0.08); }
+  .bottom-form-right .card-label { font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pink); margin-bottom: 16px; }
+  .bottom-form-right h3 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+  .bottom-form-right p { font-size: 13px; color: var(--gray); margin-bottom: 24px; font-weight: 300; line-height: 1.6; }
+
+  /* FOOTER */
+  footer { background: #0D1A0D; padding: 36px 80px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+  .footer-brand { font-family: 'Playfair Display', serif; font-size: 18px; font-style: italic; color: var(--light-green); }
+  .footer-brand span { display: block; font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 11px; font-weight: 300; letter-spacing: 0.12em; color: rgba(255,255,255,0.3); margin-top: 3px; }
+  .footer-links { display: flex; gap: 28px; flex-wrap: wrap; }
+  .footer-links a { font-size: 12px; color: rgba(255,255,255,0.35); text-decoration: none; letter-spacing: 0.06em; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--light-green); }
+
+  /* SUCCESS */
+  .success-overlay { display: none; position: fixed; inset: 0; background: rgba(44,31,14,0.85); z-index: 999; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+  .success-overlay.show { display: flex; }
+  .success-box { background: var(--white); padding: 60px 52px; max-width: 460px; width: 90%; text-align: center; animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.9) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+  .success-icon { width: 60px; height: 60px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; }
+  .success-icon svg { width: 26px; height: 26px; color: #fff; }
+  .success-box h3 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--dark); margin-bottom: 12px; }
+  .success-box p { font-size: 14px; color: var(--gray); line-height: 1.7; margin-bottom: 28px; }
+  .success-close { background: var(--dark); color: var(--cream); border: none; padding: 14px 36px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; }
+  .success-close:hover { background: var(--pink); }
+
+  /* FADE UP */
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 72px 40px 48px; }
+    .hero-right { padding: 0 40px 72px; }
+    .who-section { grid-template-columns: 1fr; gap: 52px; padding: 72px 40px; }
+    .pain-grid { grid-template-columns: 1fr 1fr; }
+    .options-grid { grid-template-columns: 1fr; max-width: 480px; }
+    .bottom-form-wrap { grid-template-columns: 1fr; gap: 48px; }
+    .pain-section, .options-section, .process-section, .quote-band, .bottom-form-section { padding: 72px 40px; }
+    footer { padding: 36px 40px; }
+    .trust-bar { padding: 24px 40px; gap: 28px; }
+  }
+  @media (max-width: 600px) {
+    .pain-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-left { padding: 56px 24px 40px; }
+    .hero-right { padding: 0 24px 56px; }
+    .pain-section, .options-section, .process-section, .quote-band, .bottom-form-section { padding: 60px 24px; }
+    footer { flex-direction: column; align-items: flex-start; padding: 32px 24px; }
+    .trust-bar { padding: 20px 24px; gap: 16px; }
+    .bottom-form-right { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-brand" style="display:flex;align-items:center;gap:14px;">
+    <img src="https://raw.githubusercontent.com/1adykay/buyer-leads/main/Real%20of%20Ohio%20White.png" alt="Real of Ohio" style="height:36px;width:auto;">
+    <span style="font-family:'DM Sans',sans-serif;font-style:normal;font-size:10px;color:rgba(255,255,255,0.3);letter-spacing:0.12em;font-weight:300;">McKayla Jodon · Licensed Ohio REALTOR®</span>
+  </div>
+  <a href="#bottom-form" class="header-cta">Get My Free Consultation</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">For Ohio Landlords</div>
+    <h1>Are you a<br><em>tired landlord?</em></h1>
+    <p class="hero-sub">You didn't plan to be a landlord. Maybe you inherited a property. Maybe you couldn't sell. Maybe it made sense at the time. <strong>But now you're done</strong> — and that's completely okay.</p>
+
+    <div class="pain-list">
+      <div class="pain-item"><div class="pain-dot"></div>Late rent. Excuses. Chasing payments.</div>
+      <div class="pain-item"><div class="pain-dot"></div>Midnight calls about broken things.</div>
+      <div class="pain-item"><div class="pain-dot"></div>Tenants who treat the place like it's not yours.</div>
+      <div class="pain-item"><div class="pain-dot"></div>Repairs you didn't budget for.</div>
+      <div class="pain-item"><div class="pain-dot"></div>Stress that follows you everywhere.</div>
+    </div>
+
+    <a href="#bottom-form" class="hero-btn">
+      I'm Ready to Be Done
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+
+  <div class="hero-right" id="capture-form">
+    <div class="hero-card">
+      <div class="card-label">Free Landlord Consultation</div>
+      <h2>Let's figure out your exit.</h2>
+      <p>No pressure. No judgment. Just an honest conversation about your options and what your property is actually worth.</p>
+
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="h-name" placeholder="Jane Smith">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="h-phone" placeholder="(555) 000-0000">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="h-email" placeholder="you@email.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Property Address</label>
+        <input type="text" id="h-address" placeholder="123 Main St, Marion OH">
+      </div>
+      <div class="form-group">
+        <label>How long have you owned it?</label>
+        <select id="h-duration">
+          <option value="" disabled selected>Select timeframe</option>
+          <option>Less than 1 year</option>
+          <option>1–3 years</option>
+          <option>3–5 years</option>
+          <option>5–10 years</option>
+          <option>10+ years</option>
+          <option>I inherited it</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>What's your situation?</label>
+        <select id="h-situation">
+          <option value="" disabled selected>Choose the best description</option>
+          <option>Tenant problems / non-payment</option>
+          <option>I inherited this property</option>
+          <option>I couldn't sell so I rented it</option>
+          <option>Property needs too much work</option>
+          <option>I just want to be done</option>
+          <option>Multiple rental properties to sell</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Is the property currently occupied?</label>
+        <select id="h-occupied">
+          <option value="" disabled selected>Select one</option>
+          <option>Yes — tenant is current on rent</option>
+          <option>Yes — tenant is behind on rent</option>
+          <option>Yes — eviction in process</option>
+          <option>No — currently vacant</option>
+        </select>
+      </div>
+
+      <button class="submit-btn" onclick="handleSubmit()">
+        Get My Free Consultation
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+      <p class="form-fine">McKayla Jodon · Real of Ohio · Licensed Ohio REALTOR®<br>Your info stays private. Always.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><div class="trust-dot"></div>No pressure. No obligation.</div>
+  <div class="trust-item"><div class="trust-dot"></div>Honest property valuation</div>
+  <div class="trust-item"><div class="trust-dot"></div>Rural Ohio specialist</div>
+  <div class="trust-item"><div class="trust-dot"></div>Tenant-occupied sales welcome</div>
+  <div class="trust-item"><div class="trust-dot"></div>24-hour response</div>
+</div>
+
+<!-- PAIN SECTION -->
+<section class="pain-section">
+  <div class="fade-up" style="text-align:center; max-width:680px; margin:0 auto 60px;">
+    <div class="section-tag">You're Not Alone</div>
+    <h2 class="section-h2">The real cost of being a <em>reluctant landlord.</em></h2>
+    <p class="section-p">Most accidental landlords don't realize how much it's actually costing them — financially and personally. Here's what staying in the game is really worth.</p>
+  </div>
+
+  <div class="pain-grid fade-up">
+    <div class="pain-card">
+      <div class="pain-num">01</div>
+      <div class="pain-accent"></div>
+      <h3>The Emotional Tax</h3>
+      <p>Stress, anxiety, resentment. Constantly waiting for the next problem. The mental load of being a landlord when you never wanted to be one is real — and it's not worth it.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-num">02</div>
+      <div class="pain-accent"></div>
+      <h3>Deferred Maintenance Debt</h3>
+      <p>Every year you hold, the property ages. Roof, HVAC, plumbing, foundation — small problems become expensive ones. The longer you wait, the more you lose at closing.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-num">03</div>
+      <div class="pain-accent"></div>
+      <h3>Problem Tenants</h3>
+      <p>Late payments, property damage, lease violations, and the Ohio eviction process — which averages 6–8 weeks minimum — can drain thousands and your patience.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-num">04</div>
+      <div class="pain-accent"></div>
+      <h3>Liability Exposure</h3>
+      <p>As a landlord you're legally responsible for the habitability of the property. Mold, lead paint, code violations, slip and falls — the legal exposure is real and often underestimated.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-num">05</div>
+      <div class="pain-accent"></div>
+      <h3>Locked-Up Equity</h3>
+      <p>Your money is sitting in a building you don't want to own. That equity could be paying off debt, investing elsewhere, or simply giving you peace of mind. It's doing nothing for you right now.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-num">06</div>
+      <div class="pain-accent"></div>
+      <h3>The Vacancy Trap</h3>
+      <p>One vacancy month wipes out months of profit. Between lost rent, turnover cleaning, repairs, and re-listing, vacancy is the silent killer of rental cash flow — especially on single properties.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHO THIS IS FOR -->
+<section class="who-section">
+  <div class="who-left fade-up">
+    <h2>This page is for <em>you</em> if…</h2>
+    <p>You don't have to be a seasoned investor to be burned out. Sometimes life just hands you a property and a responsibility you didn't ask for.</p>
+    <p><strong>Any of these sound familiar?</strong></p>
+    <div class="who-types">
+      <div class="who-type">
+        <div class="who-type-title">The Inherited Landlord</div>
+        <div class="who-type-desc">You inherited a property from a parent or relative and ended up renting it out because you didn't know what else to do. Now it's more trouble than it's worth.</div>
+      </div>
+      <div class="who-type">
+        <div class="who-type-title">The Couldn't-Sell Landlord</div>
+        <div class="who-type-desc">You tried to sell, the market wasn't right, so you rented it out temporarily. Temporary became permanent and now you're stuck.</div>
+      </div>
+      <div class="who-type">
+        <div class="who-type-title">The Relocated Landlord</div>
+        <div class="who-type-desc">You moved away but kept the old house. Managing a property from a distance is exhausting and you're ready to cut the cord.</div>
+      </div>
+      <div class="who-type">
+        <div class="who-type-title">The Burned-Out Investor</div>
+        <div class="who-type-desc">You had good intentions. The numbers made sense on paper. But the reality of being a landlord wore you down and you want out.</div>
+      </div>
+      <div class="who-type">
+        <div class="who-type-title">The Problem-Tenant Survivor</div>
+        <div class="who-type-desc">One bad tenant changed everything. The damage, the late payments, the eviction process — you're done and you just want to sell and move on.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="who-right fade-up">
+    <div class="who-stat">
+      <div class="who-stat-num">42%</div>
+      <div class="who-stat-label">of small landlords report that managing rental properties negatively impacts their mental health and personal relationships</div>
+    </div>
+    <div class="who-stat">
+      <div class="who-stat-num">6–8 wks</div>
+      <div class="who-stat-label">minimum timeline for an Ohio eviction — plus court costs, legal fees, and lost rent during the process</div>
+    </div>
+    <div class="who-stat">
+      <div class="who-stat-num">$3,500+</div>
+      <div class="who-stat-label">average cost of tenant turnover when you factor in vacancy, cleaning, repairs, and re-listing fees</div>
+    </div>
+    <div class="who-stat">
+      <div class="who-stat-num">1 in 3</div>
+      <div class="who-stat-label">small Ohio landlords say they would exit the rental market if they knew how to do it cleanly and quickly</div>
+    </div>
+  </div>
+</section>
+
+<!-- OPTIONS -->
+<section class="options-section">
+  <div class="fade-up">
+    <div class="section-tag" style="text-align:center;">Your Exit Options</div>
+    <h2 class="section-h2" style="text-align:center;">You have more choices<br><em>than you think.</em></h2>
+    <p class="section-p" style="text-align:center; margin-left:auto; margin-right:auto;">Here's an honest breakdown of how landlords typically exit — including what I'd actually recommend based on your situation.</p>
+  </div>
+
+  <div class="options-grid fade-up">
+    <div class="option-card a">
+      <div class="option-icon">🏡</div>
+      <div class="option-letter a">Option A</div>
+      <h3>Sell on the Open Market</h3>
+      <p>List with an agent and sell at full fair market value. Can be done with a tenant in place in many cases — buyers exist who want tenant-occupied properties.</p>
+      <p style="font-size:13px; color:var(--dark); font-weight:500; margin-bottom:8px;">Best for: Maximum price, flexible timeline</p>
+      <span class="option-tag best">Best Value</span>
+    </div>
+    <div class="option-card b">
+      <div class="option-icon">⚡</div>
+      <div class="option-letter b">Option B</div>
+      <h3>Sell to a Cash Buyer</h3>
+      <p>Sell as-is, fast, no repairs, no showings. Works even with difficult tenants or code issues. You'll typically receive 10–25% below market value — but you close in days, not months.</p>
+      <p style="font-size:13px; color:var(--dark); font-weight:500; margin-bottom:8px;">Best for: Speed, difficult situations, as-is condition</p>
+      <span class="option-tag fast">Fastest Exit</span>
+    </div>
+    <div class="option-card c">
+      <div class="option-icon">🤝</div>
+      <div class="option-letter c">Option C</div>
+      <h3>Wait for Tenant to Leave, Then Sell</h3>
+      <p>If your tenant's lease is ending soon, waiting can mean a higher sale price — vacant properties sell faster and for more. We plan the timing around the lease end date.</p>
+      <p style="font-size:13px; color:var(--dark); font-weight:500; margin-bottom:8px;">Best for: Cooperative tenants, near lease end</p>
+      <span class="option-tag easy">Easiest Sale</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+  <div class="fade-up">
+    <div class="section-tag">How It Works</div>
+    <h2 class="section-h2">From tired landlord to <em>free and clear.</em></h2>
+    <p class="section-p">Here's exactly what the process looks like when you work with me. Simple. Honest. No surprises.</p>
+  </div>
+
+  <div class="process-steps fade-up">
+    <div class="p-step">
+      <div class="p-num rust">1</div>
+      <div class="p-body">
+        <div class="p-tag rust">Step 1 · Free</div>
+        <h3>We Have an Honest Conversation</h3>
+        <p>You tell me your situation — the property, the tenant, the timeline, and what you want. I listen without judgment and ask the right questions. No pressure, no pitch.</p>
+      </div>
+    </div>
+    <div class="p-step">
+      <div class="p-num pink">2</div>
+      <div class="p-body">
+        <div class="p-tag pink">Step 2 · Free</div>
+        <h3>I Give You a Real Valuation</h3>
+        <p>I'll run a Comparative Market Analysis and give you an honest number — what your property is worth in today's market, as-is and fully fixed up. No fluff, no inflated numbers to win your listing.</p>
+      </div>
+    </div>
+    <div class="p-step">
+      <div class="p-num green">3</div>
+      <div class="p-body">
+        <div class="p-tag green">Step 3 · Together</div>
+        <h3>We Pick the Right Exit Strategy</h3>
+        <p>Based on your situation — tenant status, property condition, timeline, and goals — we decide together whether to list on market, sell as-is, or wait for the right moment. You make the call, I give you the information.</p>
+      </div>
+    </div>
+    <div class="p-step">
+      <div class="p-num dark">4</div>
+      <div class="p-body">
+        <div class="p-tag dark">Step 4 · Done</div>
+        <h3>We Execute and You Move On</h3>
+        <p>I handle the marketing, the showings, the negotiations, and the paperwork. You get updates, not headaches. We close, you get your money, and you never have to be a landlord again.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-band">
+  <blockquote>"The best day as a landlord is the day you decide you're done. The second best day is closing day."</blockquote>
+  <div class="quote-attr">McKayla Jodon · Real of Ohio · Licensed Ohio REALTOR®</div>
+</div>
+
+<!-- BOTTOM FORM -->
+<section class="bottom-form-section" id="bottom-form">
+  <div class="bottom-form-wrap">
+    <div class="bottom-form-left fade-up">
+      <div class="section-tag">Let's Talk</div>
+      <h2>You've been patient<br>long enough. <em>Let's get you out.</em></h2>
+      <p>Reach out and I'll contact you within 24 hours. We'll have a real conversation — no scripts, no pressure — and figure out the best path forward for your specific situation.</p>
+
+      <div class="promise-list">
+        <div class="promise-item">
+          <div class="promise-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="promise-text">Free property valuation — no obligation
+            <span>I'll tell you exactly what your rental is worth in today's market</span>
+          </div>
+        </div>
+        <div class="promise-item">
+          <div class="promise-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="promise-text">Tenant-occupied sales are my specialty
+            <span>You don't have to wait for tenants to leave before we can move forward</span>
+          </div>
+        </div>
+        <div class="promise-item">
+          <div class="promise-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="promise-text">Rural and acreage properties welcome
+            <span>Pole barns, wells, septic, acreage — I know these properties</span>
+          </div>
+        </div>
+        <div class="promise-item">
+          <div class="promise-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="promise-text">Honest advice even if it means waiting
+            <span>I'll tell you if now isn't the right time — your outcome matters more than a quick commission</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-form-right fade-up">
+      <div class="card-label">Free Consultation</div>
+      <h3>Tell me about your property.</h3>
+      <p>I'll reach out within 24 hours with an honest assessment and next steps.</p>
+
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="b-name" placeholder="Jane Smith">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="b-phone" placeholder="(555) 000-0000">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="b-email" placeholder="you@email.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Property Address</label>
+        <input type="text" id="b-address" placeholder="123 Rental St, Marion OH">
+      </div>
+      <div class="form-group">
+        <label>Tell me what's going on (optional)</label>
+        <textarea id="b-message" rows="3" placeholder="Tenant situation, property condition, timeline — whatever you want me to know..."></textarea>
+      </div>
+      <button class="submit-btn" style="background:var(--dark);" onclick="handleSubmitBottom()">
+        Send My Info
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+      <p class="form-fine">Your info stays private. I will never sell or share your information.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">McKayla Jodon <span>Real of Ohio · Licensed Ohio REALTOR®</span></div>
+  <div class="footer-links">
+    <a href="https://1adykay.github.io">Home</a>
+    <a href="https://1adykay.github.io/buyer-leads">Buyer Guide</a>
+    <a href="https://1adykay.github.io/inherited-estate">Inherited Estate</a>
+    <a href="mailto:mckaylajodon@gmail.com">Contact</a>
+  </div>
+</footer>
+
+<!-- SUCCESS -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="success-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h3>You're on my radar.</h3>
+    <p>I'll reach out within 24 hours. We'll have a real conversation about your property and figure out the best path forward — no pressure, no scripts.</p>
+    <button class="success-close" onclick="document.getElementById('successOverlay').classList.remove('show')">Sounds Good</button>
+  </div>
+</div>
+
+<script>
+  // EmailJS
+  const _serviceId = 'service_i51zgrp';
+  const _templateId = 'template_6d99f1x';
+  const _autoReply = 'template_fp9zgq3';
+
+  function sendEmail(params, btn, originalText) {
+    if (typeof emailjs === 'undefined') {
+      document.getElementById('successOverlay').classList.add('show');
+      if (btn) { btn.textContent = originalText; btn.disabled = false; }
+      return;
+    }
+    Promise.all([
+      emailjs.send(_serviceId, _templateId, params),
+      emailjs.send(_serviceId, _autoReply, params)
+    ]).then(() => {
+      document.getElementById('successOverlay').classList.add('show');
+    }).catch(err => {
+      alert('Something went wrong. Please email mckaylajodon@gmail.com directly.');
+      console.error(err);
+    }).finally(() => {
+      if (btn) { btn.textContent = originalText; btn.disabled = false; }
+    });
+  }
+
+  function handleSubmit() {
+    const name = document.getElementById('h-name').value.trim();
+    const phone = document.getElementById('h-phone').value.trim();
+    const email = document.getElementById('h-email').value.trim();
+    const address = document.getElementById('h-address').value.trim();
+    const duration = document.getElementById('h-duration').value;
+    const situation = document.getElementById('h-situation').value;
+    const occupied = document.getElementById('h-occupied').value;
+    if (!name || (!phone && !email)) { alert('Please enter your name and at least a phone or email.'); return; }
+    const btn = document.querySelector('.hero-card .submit-btn');
+    const orig = btn.textContent;
+    btn.textContent = 'Sending...'; btn.disabled = true;
+    sendEmail({ name, phone, email, address: address || 'Not provided', timeline: duration || 'Not specified', area: situation || 'Not specified', budget: occupied || 'Not specified' }, btn, orig);
+    ['h-name','h-phone','h-email','h-address'].forEach(id => document.getElementById(id).value = '');
+    ['h-duration','h-situation','h-occupied'].forEach(id => document.getElementById(id).selectedIndex = 0);
+  }
+
+  function handleSubmitBottom() {
+    const name = document.getElementById('b-name').value.trim();
+    const phone = document.getElementById('b-phone').value.trim();
+    const email = document.getElementById('b-email').value.trim();
+    const address = document.getElementById('b-address').value.trim();
+    const message = document.getElementById('b-message').value.trim();
+    if (!name || (!phone && !email)) { alert('Please enter your name and at least a phone or email.'); return; }
+    const btn = document.querySelector('.bottom-form-right .submit-btn');
+    const orig = btn.textContent;
+    btn.textContent = 'Sending...'; btn.disabled = true;
+    sendEmail({ name, phone, email, address: address || 'Not provided', timeline: message || 'No message', area: 'Tired Landlord Page', budget: 'N/A' }, btn, orig);
+    ['b-name','b-phone','b-email','b-address','b-message'].forEach(id => document.getElementById(id).value = '');
+  }
+
+  // Fade up
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script>emailjs.init('xi0jcTKuGIYBLQYCp');</script>
+</body>
+</html>
