@@ -7,17 +7,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --dark: #1A2E1A;
-    --green: #5A8A4A;
-    --light-green: #A8D48A;
-    --pale: #F2F7EF;
-    --sand: #D8EDD0;
-    --pink: #FF1493;
+    --dark: #2B2321;
+    --green: #8C3358;
+    --light-green: #E8A9C1;
+    --pale: #FBF7F5;
+    --sand: #F4E3E9;
+    --pink: #C2477A;
     --white: #FFFFFF;
-    --gray: #6B7B6B;
+    --gray: #6B6560;
     --warn: #C4622D;
-    --rust: #8B2500;
-    --cream: #FDF8F3;
+    --rust: #8C3358;
+    --cream: #FBF7F5;
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -32,7 +32,7 @@
 
   /* HERO */
   .hero { background: var(--rust); min-height: 92vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
-  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 60%, rgba(255,20,147,0.12) 0%, transparent 65%); pointer-events: none; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 60%, rgba(194,71,122,0.12) 0%, transparent 65%); pointer-events: none; }
   .hero::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--pink); }
 
   .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 80px 56px 80px 80px; position: relative; z-index: 2; }
@@ -56,7 +56,7 @@
   .hero-right { display: flex; align-items: center; justify-content: center; padding: 80px 80px 80px 40px; position: relative; z-index: 2; }
 
   .hero-card { background: var(--white); padding: 48px 44px; width: 100%; max-width: 440px; position: relative; box-shadow: 0 32px 80px rgba(0,0,0,0.3); }
-  .hero-card::before { content: ''; position: absolute; top: -8px; left: -8px; right: 8px; bottom: 8px; border: 1px solid rgba(255,20,147,0.25); pointer-events: none; }
+  .hero-card::before { content: ''; position: absolute; top: -8px; left: -8px; right: 8px; bottom: 8px; border: 1px solid rgba(194,71,122,0.25); pointer-events: none; }
   .card-label { font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pink); margin-bottom: 18px; }
   .hero-card h2 { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--dark); margin-bottom: 8px; line-height: 1.2; }
   .hero-card p { font-size: 14px; color: var(--gray); margin-bottom: 28px; line-height: 1.6; font-weight: 300; }
@@ -175,7 +175,7 @@
   .bottom-form-right p { font-size: 13px; color: var(--gray); margin-bottom: 24px; font-weight: 300; line-height: 1.6; }
 
   /* FOOTER */
-  footer { background: #0D1A0D; padding: 36px 80px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+  footer { background: #2B2321; padding: 36px 80px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
   .footer-brand { font-family: 'Playfair Display', serif; font-size: 18px; font-style: italic; color: var(--light-green); }
   .footer-brand span { display: block; font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 11px; font-weight: 300; letter-spacing: 0.12em; color: rgba(255,255,255,0.3); margin-top: 3px; }
   .footer-links { display: flex; gap: 28px; flex-wrap: wrap; }
